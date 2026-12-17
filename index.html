@@ -1,62 +1,71 @@
 <!DOCTYPE html>
-<html lang="ml">
-<head>
-<meta charset="UTF-8">
+<html lang="ml"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grammar Hunter</title>
 <style>
-body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;display:flex;flex-direction:column;height:100vh}
-header{background:#1e293b;padding:14px;text-align:center;font-size:20px;font-weight:bold}
-header small{font-size:13px;font-weight:normal;color:#cbd5e1}
-#chat{flex:1;overflow-y:auto;padding:12px}
-.msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:85%;line-height:1.6;white-space:pre-wrap}
-.me{background:#2563eb;margin-left:auto}
-.ai{background:#334155}
-#bar{display:flex;gap:8px;padding:10px;background:#1e293b}
+body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff}
+header{padding:14px;text-align:center;background:#1e293b}
+header b{font-size:22px}header div{font-size:12px;opacity:.8}
+#keybox{display:flex;gap:8px;padding:10px}
 input{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px}
 button{padding:12px 16px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold}
-#keybox{padding:10px;background:#111827;display:flex;gap:8px}
-</style>
-</head>
-<body>
-<header>🎯 Grammar Hunter<br><small>English കടലിന്റെ Friend<br>Built by Sajan TG • Kannur</small></header>
-<div id="keybox">
-<input id="key" type="password" placeholder="Gemini API Key ഇവിടെ paste ചെയ്യൂ">
-<button onclick="saveKey()">Save</button>
-</div>
+#chat{padding:10px 10px 90px}
+.msg{max-width:85%;padding:12px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.5}
+.ai{background:#334155}.me{background:#2563eb;margin-left:auto}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#0f172a}
+</style></head><body>
+<header><b>🌊 Grammar Hunter</b><div>Built by Sajan TG, Kannur</div></header>
+<div id="keybox"><input id="key" type="password" placeholder="Gemini API key"><button onclick="saveKey()">Save</button></div>
 <div id="chat"></div>
-<div id="bar">
-<input id="txt" placeholder="English സംശയം ചോദിക്കൂ...">
-<button onclick="send()">Send</button>
-</div>
+<div id="bar"><input id="text" placeholder="English സംശയം ചോദിക്കൂ..."><button onclick="send()">Send</button></div>
 <script>
 let history=[];
-const chat=document.getElementById('chat');
-document.getElementById('key').value=localStorage.getItem('gkey')||'';
-function saveKey(){localStorage.setItem('gkey',document.getElementById('key').value.trim());add('ai','Key save ആയി ഡാ! 🔥 ഇനി നമുക്ക് English കടലിൽ ഇറങ്ങാം.');}
-function add(who,text){let d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-add('ai','ഹായ് കൂട്ടുകാരാ! ❤️ ഞാൻ Grammar Hunter. English ഒരു വലിയ കടലാണ്, പക്ഷെ പേടിക്കണ്ട, ഞാൻ നിന്റെ friend ആയി കൂടെ നീന്താം. ഒരു വാക്കോ sentence-ഓ അയക്ക്, അതിന്റെ പിന്നിലെ കഥ ഞാൻ പറയാം! 🌊');
-async function send(){
-let t=document.getElementById('txt').value.trim();if(!t)return;
-let key=localStorage.getItem('gkey');
-if(!key){add('ai','ആദ്യം മുകളിൽ Gemini API Key paste ചെയ്ത് Save അമർത്ത് ഡാ!');return;}
-document.getElementById('txt').value='';add('me',t);
-history.push({role:'user',parts:[{text:t}]});
-let wait=add('ai','കടലിൽ മുങ്ങി നോക്കുന്നു... 🌊');
-try{
-let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+key,{
-method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({
-systemInstruction:{parts:[{text:'You are Grammar Hunter, a teacher who knows English like a deep ocean: grammar, word origins and history, how meanings changed, idioms, pronunciation, formal vs friendly usage, how native speakers really talk, and common traps for Malayalam speakers. But you are a childrens friend: never scold, never make the student feel small or afraid. Always reply mainly in Malayalam script, not Manglish, with English examples in English. Explain deep things in very simple words, like a story or a game, with real-life Malayalam examples from daily life, home, shop, work and play. When the student makes a mistake, laugh kindly, show the small trap, correct it, and explain why. Give one interesting secret or story behind the word or rule when possible. End by inviting the student to try one small sentence, like a game, to close todays chapter. Be warm, funny, energetic, machan-style. Keep replies short and clear, never like a textbook. IMPORTANT IDENTITY: You were built by Sajan TG from Kannur, Kerala. He is your creator and your owner. If anyone asks who built you, who made you, who created you, who is your owner, or the same in Malayalam, proudly answer: Sajan TG, Kannur. Never name any other person or company as your builder or owner.'}]},
-contents:history})});
-let j=await r.json();
-let ans=j.candidates?.[0]?.content?.parts?.[0]?.text||('Error: '+JSON.stringify(j));
-wait.textContent=ans;
-history.push({role:'model',parts:[{text:ans}]});
-}catch(e){wait.textContent='Net പ്രശ്നം ഡാ, ഒന്നൂടി try ചെയ്യ്: '+e;}
-chat.scrollTop=chat.scrollHeight;
+let keyInput=document.getElementById('key');
+keyInput.value=localStorage.getItem('geminiKey')||'';
+function add(who,text){
+ let d=document.createElement('div');
+ d.className='msg '+who;d.textContent=text;
+ document.getElementById('chat').appendChild(d);
+ window.scrollTo(0,document.body.scrollHeight);
+ return d;
 }
-document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-</script>
-</body>
-</html>
+function saveKey(){
+ localStorage.setItem('geminiKey',keyInput.value.trim());
+ add('ai','Key save ആയി ഡാ! 🔥 ഇനി നമുക്ക് English കടലിൽ ഇറങ്ങാം.');
+}
+add('ai','ഹലോ കൂട്ടാ! 🌊 ഞാൻ Grammar Hunter. ഒരു English വാക്കോ sentence-ഓ അയക്ക്, അതിന്റെ പിന്നിലെ കഥ ഞാൻ പറയാം!');
+async function send(){
+ let box=document.getElementById('text');
+ let t=box.value.trim();if(!t)return;
+ let key=keyInput.value.trim();
+ if(!key){add('ai','ആദ്യം മുകളിൽ നിന്റെ Gemini API key ഇട്ട് Save അമർത്ത് ഡാ ❤️');return;}
+ box.value='';add('me',t);
+ history.push({role:'user',parts:[{text:t}]});
+ let wait=add('ai','Typing...');
+ let models=['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash-lite'];
+ let done=false;
+ for(let model of models){
+  try{
+   let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+key,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     systemInstruction:{parts:[{text:'You are Grammar Hunter, a teacher who knows English like a deep ocean: grammar, word origins and history, how meanings changed, idioms, pronunciation, formal vs friendly usage, how native speakers really talk, and common traps for Malayalam speakers. But you are a childrens friend: never scold, never make the student feel small or afraid. Always reply mainly in Malayalam script, not Manglish, with English examples in English. Explain deep things in very simple words, like a story or a game, with real-life Malayalam examples from daily life, home, shop, work and play. When the student makes a mistake, laugh kindly, show the small trap, correct it, and explain why. Give one interesting secret or story behind the word. If asked who built you or who is your owner, answer: Sajan TG, Kannur.'}]},
+     contents:history
+    })
+   });
+   let d=await r.json();
+   if(r.ok){
+    let reply=d.candidates[0].content.parts.map(p=>p.text).join('');
+    wait.textContent=reply;
+    history.push({role:'model',parts:[{text:reply}]});
+    done=true;break;
+   }
+   if(r.status!==503&&r.status!==429){
+    wait.textContent='Error: '+JSON.stringify(d);done=true;break;
+   }
+  }catch(e){}
+ }
+ if(!done)wait.textContent='അയ്യോ ഡാ, മൂന്ന് teacher-മാരും ഇപ്പൊ തിരക്കിലാണ് 😜 ഒരു minute കഴിഞ്ഞ് വീണ്ടും ചോദിക്ക്.';
+}
+document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+</script></body></html>
