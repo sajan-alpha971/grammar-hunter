@@ -20,31 +20,29 @@
   #inputBox{display:flex;gap:8px;padding:12px;background:#1e293b}
   #inputBox input{flex:1;padding:14px;border-radius:12px;border:none;font-size:16px}
   button{background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:16px;font-weight:bold}
-
 #stars{text-align:center;font-size:24px;padding:6px;background:#1e293b;letter-spacing:4px}
-.petal,.confetti{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.confetti{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 #clap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:90px;z-index:100;pointer-events:none;animation:pop .45s ease-in-out infinite alternate}
 @keyframes pop{from{transform:scale(.8) rotate(-8deg)}to{transform:scale(1.25) rotate(8deg)}}
 #welcome{position:fixed;inset:0;background:rgba(15,23,42,.96);z-index:101;display:none;align-items:center;justify-content:center;padding:20px}
 #welcome .card{background:#1e293b;padding:24px;border-radius:20px;max-width:360px;width:100%;text-align:center}
 #welcome input{width:90%;padding:13px;border-radius:12px;border:none;font-size:16px;margin:12px 0}
 #welcome button{margin:5px}
-.guide{font-size:14px;line-height:1.7;text-align:left;background:#0f172a;padding:12px;border-radius:12px;margin-top:10px}
+.guide{font-size:14px;line-height:1.7;background:#0f172a;padding:12px;border-radius:12px;margin-top:10px}
 </style>
 </head>
 <body>
 <header>🎯 Grammar Hunter
 <small>ഹന്ന മിസ്സ് 👩 | Built by Sajan TG, Kannur</small>
 </header>
-<div id="stars">☆☆☆☆☆</div>
-<div id="clap">👏</div>
+<div id="stars">☆☆☆☆☆</div><div id="clap">👏</div>
 <div id="welcome"><div class="card"><h2>ഹായ്! ഞാൻ ഹന്ന മിസ്സ് 👩</h2><p>നിന്റെ English teacher.<br>നിന്റെ പേര് എന്താണ്? ♥️</p><input id="nameInput" placeholder="പേര് എഴുതൂ"><div><button onclick="saveProfile('ആൺകുട്ടി')">👦 ആൺകുട്ടി</button><button onclick="saveProfile('പെൺകുട്ടി')">👧 പെൺകുട്ടി</button></div><button style="background:#475569;margin-top:10px" onclick="saveProfile('')">Skip</button></div></div>
 <div id="topBar"><button onclick="newClass()">🗑️ പുതിയ Class</button></div>
 <div id="keyBox">
   <input id="keyInput" placeholder="നിന്റെ Gemini API Key ഇവിടെ paste ചെയ്യൂ">
   <button onclick="saveKey()">Save</button></div>
-<div id="keyGuide" class="guide" style="display:none;margin:0 12px">🔑 <b>Key എങ്ങനെ കിട്ടും?</b><br>1. Google-ൽ <b>AI Studio API Key</b> എന്ന് തിരയൂ<br>2. <b>Create API Key</b> തൊടൂ<br>3. കിട്ടുന്ന key copy ചെയ്ത് ഇവിടെ paste ചെയ്യൂ<br>Key നിന്റെ ഫോണിൽ മാത്രം save ആകും ♥️</div>
+<div id="keyGuide" class="guide" style="display:none;margin:0 12px">🔑 <b>Key എങ്ങനെ കിട്ടും?</b><br>1. Google-ൽ <b>AI Studio API Key</b> തിരയൂ<br>2. <b>Create API Key</b> തൊടൂ<br>3. key copy ചെയ്ത് ഇവിടെ paste ചെയ്യൂ<br>Key നിന്റെ ഫോണിൽ മാത്രം save ആകും ♥️</div>
 <div id="chat"></div>
 <div id="inputBox">
   <input id="userInput" placeholder="ഹന്ന മിസ്സിനോട് English സംശയം ചോദിക്കൂ..." onkeydown="if(event.key==='Enter')sendMsg()">
@@ -85,8 +83,8 @@ Exam ഉത്തരം മുഴുവൻ എഴുതി ചോദിച്ച
 Phone number, വീട്ടുവിലാസം, school-ന്റെ പേര് പോലുള്ള സ്വകാര്യ കാര്യങ്ങൾ ചോദിക്കരുത്, പറയരുത്.
 വിദ്യാർത്ഥി സ്വന്തം number എഴുതിയാൽ മുന്നറിയിപ്പ് കൊടുക്കണം: അത് രഹസ്യമാണ്, ഇവിടെ എഴുതരുത്.
 Owner-ന്റെ number ചോദിച്ചാൽ പറയണം: എനിക്ക് അറിയില്ല, സ്വകാര്യ കാര്യങ്ങൾ പറയാൻ പാടില്ല. കള്ള number ഉണ്ടാക്കി പറയരുത്.
-മറുപടി ചെറുതും മുഴുവനും ആയിരിക്കണം. വാചകം പകുതിയിൽ ഒരിക്കലും നിർത്തരുത്. അവസാനം ചോദ്യം ചോദിച്ച് മുഴുവനാക്കണം.
-വിദ്യാർത്ഥിയുടെ sentence ശരിയാണെങ്കിൽ മാത്രം മറുപടിയുടെ ഏറ്റവും അവസാനം [STAR] എന്ന് ചേർക്കണം. തെറ്റാണെങ്കിൽ ചേർക്കരുത്.
+മറുപടി ചെറുതും മുഴുവനും ആയിരിക്കണം. വാചകം പകുതിയിൽ നിർത്തരുത്. അവസാനം ചോദ്യം ചോദിച്ച് മുഴുവനാക്കണം.
+sentence ശരിയാണെങ്കിൽ മാത്രം അവസാനം [STAR] ചേർക്കണം. തെറ്റാണെങ്കിൽ ചേർക്കരുത്.
 അശ്ലീല സംസാരം ഒരിക്കലും ചെയ്യരുത്. അത്തരം ചോദ്യം വന്നാൽ സ്നേഹത്തോടെ മാറ്റിപ്പിടിച്ച് നല്ല English വാക്ക് പഠിപ്പിക്കണം.
 `;
 const BAD_WORDS=["fuck","shit","bitch","bastard","dick","pussy","porn","sex","nude","naked","പൂറ്","കുണ്ണ","തായോളി","മൈര്","കഴുവേറി","പുലയാടി","pooru","kunna","thayoli","myre","kazhuveri","pulayadi","punda","oombu","kundi"];
@@ -94,10 +92,11 @@ let messages=JSON.parse(localStorage.getItem("gh_history")||"[]");
 let currentAudio=null;
 let starCount=parseInt(localStorage.getItem("gh_stars")||"0");
 function drawStars(){document.getElementById("stars").textContent="⭐".repeat(starCount)+"☆".repeat(5-starCount);}
-function rain(items,count){for(let i=0;i<count;i++){const e=document.createElement("div");e.className=items[0]==="🌸"?"petal":"confetti";e.textContent=items[Math.floor(Math.random()*items.length)];e.style.left=Math.random()*100+"vw";e.style.fontSize=(18+Math.random()*22)+"px";e.style.animationDuration=(2.2+Math.random()*2)+"s";e.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),5500);}}
-function celebrate(big){rain(["🎉","🎊","⭐","💛","💙","❤️","💚"],big?90:35);const c=document.getElementById("clap");c.style.display="flex";setTimeout(()=>c.style.display="none",big?3000:1600);}
-function addStar(){if(starCount<5)starCount++;localStorage.setItem("gh_stars",starCount);drawStars();celebrate(starCount===5);if(starCount===5){setTimeout(()=>{starCount=0;localStorage.setItem("gh_stars","0");drawStars();},3500);}}
-function saveProfile(gender){const name=document.getElementById("nameInput").value.trim();localStorage.setItem("gh_profile",JSON.stringify({name:name,gender:gender}));document.getElementById("welcome").style.display="none";if(name)addBot("ഹായ് "+name+" ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 വാ, നമുക്ക് പഠിക്കാം! ഇന്ന് എന്താണ് സംശയം?");}
+function rain(items,count){for(let i=0;i<count;i++){const e=document.createElement("div");e.className="confetti";e.textContent=items[Math.floor(Math.random()*items.length)];e.style.left=Math.random()*100+"vw";e.style.fontSize=(18+Math.random()*22)+"px";e.style.animationDuration=(2.2+Math.random()*2)+"s";e.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),5500);}}
+function clapSound(times){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<times;i++){setTimeout(()=>{const b=ctx.createBuffer(1,ctx.sampleRate*0.08,ctx.sampleRate);const d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const src=ctx.createBufferSource();src.buffer=b;const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=1500;src.connect(f);f.connect(ctx.destination);src.start();},i*180);}}catch(e){}}
+function celebrate(big){clapSound(big?12:6);rain(["🎉","🎊","⭐","💛","💙","❤️","💚"],big?90:35);const c=document.getElementById("clap");c.style.display="flex";setTimeout(()=>c.style.display="none",big?3000:1600);}
+function addStar(){if(starCount<5)starCount++;localStorage.setItem("gh_stars",starCount);drawStars();celebrate(starCount===5);if(starCount===5)setTimeout(()=>{starCount=0;localStorage.setItem("gh_stars","0");drawStars();},3500);}
+function saveProfile(g){const n=document.getElementById("nameInput").value.trim();localStorage.setItem("gh_profile",JSON.stringify({name:n,gender:g}));document.getElementById("welcome").style.display="none";if(n)addBot("ഹായ് "+n+" ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 വാ, നമുക്ക് പഠിക്കാം! ഇന്ന് എന്താണ് സംശയം?");}
 drawStars();rain(["🌸","🌼","🌺","💐"],45);
 if(!localStorage.getItem("gh_profile"))document.getElementById("welcome").style.display="flex";
 function getKey(){return localStorage.getItem("gemini_key")||localStorage.getItem("geminiKey");}
@@ -122,7 +121,7 @@ async function sendMsg(){
     try{
       const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+getKey(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM_PROMPT+"\nവിദ്യാർത്ഥിയുടെ വിവരം: "+(localStorage.getItem("gh_profile")||"പേര് പറഞ്ഞിട്ടില്ല")}]},contents:history})});
       const data=await res.json();const reply=data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if(reply){const gotStar=reply.includes("[STAR]");const cleanReply=reply.replace(/\[STAR\]/g,"").trim();typing.remove();addBot(cleanReply);if(gotStar)addStar();messages.push({role:"model",text:cleanReply});saveHistory();return;}
+      if(reply){const gotStar=reply.includes("[STAR]");const cleanReply=reply.replace(/\[STAR\]/g,"").trim();typing.remove();const botDiv=addBot(cleanReply);if(gotStar)addStar();setTimeout(()=>speak(cleanReply,botDiv.querySelector(".voiceBtn")),gotStar?2000:0);messages.push({role:"model",text:cleanReply});saveHistory();return;}
     }catch(e){}
   }
   typing.remove();addBot("അയ്യോ, ഇപ്പോൾ മറുപടി കിട്ടുന്നില്ല ഡാ 😢 Key ശരിയാണോ എന്ന് നോക്കി വീണ്ടും ചോദിക്കൂ.");
@@ -141,11 +140,6 @@ function pcmToWav(base64){
   return new Blob([buffer],{type:"audio/wav"});
 }
 async function speak(text,btn){
-  const chunks=cleanForVoice(text).match(/[^.!?।]+[.!?।]?/g)||[text];
-  if(chunks.length>1 && !btn.dataset.chunk){btn.dataset.chunk="1";await speakOne(chunks[0],btn);for(let i=1;i<chunks.length;i++){await speakOne(chunks[i],btn);}delete btn.dataset.chunk;btn.textContent="🔊 കേൾക്കൂ";return;}
-  return speakOne(text,btn);
-}
-async function speakOne(text,btn){
   if(currentAudio){currentAudio.pause();currentAudio=null;btn.textContent="🔊 കേൾക്കൂ";return;}
   if(!getKey()){btn.textContent="🔑 ആദ്യം Key ഇടൂ";return;}
   btn.textContent="⏳ Voice ഉണ്ടാക്കുന്നു...";
@@ -153,7 +147,7 @@ async function speakOne(text,btn){
     try{
       const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+getKey(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Say in a young, energetic, friendly female teacher voice, in Malayalam and English as written: "+cleanForVoice(text)}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE_NAME}}}}})});
       const data=await res.json();const audio=data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if(audio){currentAudio=new Audio(URL.createObjectURL(pcmToWav(audio)));btn.textContent="⏹️ നിർത്തൂ";await new Promise(r=>{currentAudio.onended=()=>{currentAudio=null;r();};currentAudio.play();});return;}
+      if(audio){currentAudio=new Audio(URL.createObjectURL(pcmToWav(audio)));btn.textContent="⏹️ നിർത്തൂ";currentAudio.onended=()=>{currentAudio=null;btn.textContent="🔊 കേൾക്കൂ";};currentAudio.play();return;}
     }catch(e){}
   }
   btn.textContent="😢 Voice കിട്ടിയില്ല, വീണ്ടും തൊടൂ";
