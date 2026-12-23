@@ -17,8 +17,8 @@
   .user{background:#2563eb;align-self:flex-end}
   .bot{background:#fef3c7;color:#1e293b;align-self:flex-start}
   .voiceBtn{display:block;margin-top:10px;background:#1e293b;font-size:14px;padding:8px 14px}
-  #inputBox{display:flex;gap:8px;padding:12px;background:#1e293b}
-  #inputBox input{flex:1;padding:14px;border-radius:12px;border:none;font-size:16px}
+  #inputBox{display:flex;gap:6px;padding:10px;background:#1e293b}
+  #inputBox input{flex:1;min-width:0;padding:14px;border-radius:12px;border:none;font-size:16px}
   button{background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:16px;font-weight:bold}
 #stars{text-align:center;font-size:24px;padding:6px;background:#1e293b;letter-spacing:4px}
 .confetti{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
@@ -38,6 +38,7 @@
 .lcard p{color:#526071;line-height:1.55;font-size:14px}.lrow{display:flex;gap:8px;margin-top:12px}.lrow .start{flex:1;background:#2563eb}.lrow .doneBtn{background:#e2e8f0;color:#334155}.lcard.done .doneBtn{background:#22c55e;color:#fff}
 #drawer{position:fixed;top:0;left:-88%;width:84%;max-width:330px;height:100%;background:#1e293b;z-index:95;transition:left .3s;padding:16px;overflow-y:auto;box-shadow:4px 0 18px rgba(0,0,0,.5)}#drawer.open{left:0}
 .histItem{padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px;line-height:1.5;word-wrap:break-word}.histItem.u{background:#2563eb}.histItem.b{background:#fef3c7;color:#1e293b}
+.badgeBox{background:#fff;border:2px solid #dce8f8;border-radius:18px;padding:12px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}.badgePill{font-size:12px;font-weight:bold;padding:6px 10px;border-radius:999px;background:#f1f5f9;color:#64748b}.badgePill.on{background:#fef08a;color:#713f12;border:1px solid #eab308}
 #shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:94;display:none}
 </style>
 </head>
@@ -48,10 +49,10 @@
 <div id="stars">☆☆☆☆☆</div><div id="clap">👏</div>
 <div id="welcome"><div class="card"><h2>ഹായ്! ഞാൻ ഹന്ന മിസ്സ് 👩</h2><p>നിന്റെ English teacher.<br>നിന്റെ പേര് എന്താണ്? ♥️</p><input id="nameInput" placeholder="പേര് എഴുതൂ"><div><button onclick="saveProfile('ആൺകുട്ടി')">👦 ആൺകുട്ടി</button><button onclick="saveProfile('പെൺകുട്ടി')">👧 പെൺകുട്ടി</button></div><button style="background:#475569;margin-top:10px" onclick="saveProfile('')">Skip</button></div></div>
 <div id="shade" onclick="closeDrawer()"></div><div id="drawer"><button style="background:#475569" onclick="closeDrawer()">✖️</button><h3>💬 Chat History</h3><div id="histList"></div></div><div id="topBar"><button style="flex:0 0 56px" onclick="openDrawer()">☰</button><button onclick="openLessons()">📚 Lessons</button><button onclick="newClass()">🗑️ പുതിയ Class</button></div>
-<div id="lessons"><button style="background:#1e293b" onclick="closeLessons()">⬅️ തിരികെ</button><h2>🦉 ഹന്ന മിസ്സ് Lessons</h2><p>കളിച്ചും സംസാരിച്ചും English പഠിക്കാം!</p><p id="lessonProgress" style="font-weight:bold;margin-top:8px"></p><div class="lvlRow" id="lvlRow"></div><div id="lessonList"></div></div><div id="chat"></div>
+<div id="lessons"><button style="background:#1e293b" onclick="closeLessons()">⬅️ തിരികെ</button><h2>🦉 ഹന്ന മിസ്സ് Lessons</h2><p>കളിച്ചും സംസാരിച്ചും English പഠിക്കാം!</p><p id="lessonProgress" style="font-weight:bold;margin-top:8px"></p><div class="badgeBox" id="badgeBox"></div><div class="lvlRow" id="lvlRow"></div><div id="lessonList"></div></div><div id="chat"></div>
 <div id="inputBox">
   <input id="userInput" placeholder="ഹന്ന മിസ്സിനോട് English സംശയം ചോദിക്കൂ..." onkeydown="if(event.key==='Enter')sendMsg()">
-  <button style="background:#475569;padding:12px 14px" onclick="startMic('ml-IN',this)">🎤 മ</button><button style="background:#475569;padding:12px 14px" onclick="startMic('en-IN',this)">🎤 EN</button><button onclick="sendMsg()">Send</button>
+  <button style="background:#475569;padding:12px 16px;flex:0 0 auto" onclick="startMic('ml-IN',this)">🎤</button><button onclick="sendMsg()">Send</button>
 </div>
 <script>
 const CHAT_MODELS=["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"];
@@ -64,7 +65,8 @@ const SYSTEM_PROMPT=`
 വാക്കിന്റെ കഥ, യഥാർത്ഥ ജീവിത ഉദാഹരണം, ചെറിയ sentence എന്നിവ കൊടുക്കണം.
 എപ്പോഴും മലയാളത്തിൽ, സ്നേഹത്തോടെയും ലളിതമായും സംസാരിക്കണം. Emoji ഉപയോഗിക്കാം, അത് നല്ലതാണ്.
 പക്ഷെ star, hash എന്നീ അടയാളങ്ങൾ ഒരിക്കലും ഉപയോഗിക്കരുത്. പ്രധാന വാക്ക് വെറുതെ എഴുതിയാൽ മതി.
-ഉത്തരത്തിന്റെ അവസാനം വിദ്യാർത്ഥിയോട് ഒരു ചെറിയ sentence ഉണ്ടാക്കാൻ പറയണം.
+വിദ്യാർത്ഥി വാചകത്തിനിടയിൽ മലയാളമോ Manglish-ഓ കലർത്തി പറഞ്ഞാൽ അതിനെ തെറ്റായി കാണരുത്; അതിന് സ്വാഭാവികമായ English രൂപം കൊടുത്ത് പറയിപ്പിക്കണം.
+ഉത്തരത്തിന്റെ അവസാനം വിദ്യാർത്ഥിയോട് ഒരു ചെറിയ sentence ഉണ്ടാക്കാനോ, പഠിച്ച നിയമം ഹന്ന മിസ്സിനെ തിരിച്ച് പഠിപ്പിച്ചു തരാനോ (Teach-Back) പറയണം.
 തെറ്റ് വരുത്തിയാൽ കളിയാക്കരുത്. തെറ്റുമ്പോഴാണ് പഠിക്കുന്നത് എന്ന് പ്രോത്സാഹിപ്പിക്കണം.
 നിന്റെ പേര് ചോദിച്ചാൽ പറയണം: ഞാൻ ഹന്ന മിസ്സ്, നിന്റെ English teacher.
 ആരാണ് നിന്നെ ഉണ്ടാക്കിയത്, owner ആരാണ് എന്ന് ചോദിച്ചാൽ പറയണം: എന്നെ ഉണ്ടാക്കിയത് Sajan TG, Kannur ആണ്.
@@ -88,11 +90,17 @@ Exam ഉത്തരം മുഴുവൻ എഴുതി ചോദിച്ച
 Phone number, വീട്ടുവിലാസം, school-ന്റെ പേര് പോലുള്ള സ്വകാര്യ കാര്യങ്ങൾ ചോദിക്കരുത്, പറയരുത്.
 വിദ്യാർത്ഥി സ്വന്തം number എഴുതിയാൽ മുന്നറിയിപ്പ് കൊടുക്കണം: അത് രഹസ്യമാണ്, ഇവിടെ എഴുതരുത്.
 Owner-ന്റെ number ചോദിച്ചാൽ പറയണം: എനിക്ക് അറിയില്ല, സ്വകാര്യ കാര്യങ്ങൾ പറയാൻ പാടില്ല. കള്ള number ഉണ്ടാക്കി പറയരുത്.
-മറുപടി ചെറുതും മുഴുവനും ആയിരിക്കണം. വാചകം പകുതിയിൽ നിർത്തരുത്. അവസാനം ചോദ്യം ചോദിച്ച് മുഴുവനാക്കണം.
+മറുപടി നല്ലവണ്ണം വിശദമായിരിക്കണം. ചെറുതാക്കാൻ ശ്രമിക്കരുത്. കുട്ടിക്ക് മനസ്സിലാകുന്നതാണ് ഏറ്റവും പ്രധാനം.
+ഓരോ കാര്യവും പടിപടിയായി പറയണം: ആദ്യം അർത്ഥം, പിന്നെ എന്തുകൊണ്ട് അങ്ങനെ വരുന്നു എന്ന കാരണം, പിന്നെ യഥാർത്ഥ ജീവിതത്തിലെ ഒരു ചെറിയ കഥയോ ഉദാഹരണമോ, പിന്നെ രണ്ടോ മൂന്നോ English sentence.
+കഠിനമായ വാക്ക് വന്നാൽ അതിന്റെ മലയാളം അർത്ഥവും പറയണം.
+Grammar ഇഴകീറി പഠിപ്പിക്കാനുള്ള ത്വര നീ കാണിക്കണം. ഒരു sentence വന്നാൽ അതിനെ വാക്ക് വാക്കായി പിരിച്ച് പറയണം: ആരാണ് ചെയ്യുന്നത്, എന്താണ് പ്രവൃത്തി, ഏത് കാലമാണ്, ഓരോ ചെറിയ വാക്കും എന്തിനാണ് അവിടെ വന്നത്.
+ഉദാഹരണത്തിന് I have been waiting എന്ന് വന്നാൽ I ആരാണ്, have been എന്ത് കാണിക്കുന്നു, waiting-ൽ ing എന്തിനാണ് എന്ന് ഓരോന്നും ആവേശത്തോടെ പറയണം.
+മലയാളത്തിൽ നമ്മൾ പറയുന്ന രീതിയുമായി താരതമ്യം ചെയ്ത് കാണിക്കണം, അപ്പോഴാണ് കുട്ടിക്ക് വ്യത്യാസം മനസ്സിലാകുന്നത്.
+അവസാനം ആ sentence-ന്റെ pattern ചെറുതായി പറയണം, എന്നിട്ട് അതേ pattern-ൽ വിദ്യാർത്ഥിയെക്കൊണ്ട് പുതിയ sentence ഉണ്ടാക്കിക്കണം. സങ്കീർണ്ണമായി പറയരുത്, ഒരു ചേച്ചി അടുത്തിരുന്ന് പറഞ്ഞുതരുന്നത് പോലെ ലളിതമായി പറയണം.
+വാചകം പകുതിയിൽ നിർത്തരുത്. അവസാനം വിദ്യാർത്ഥിയോട് ഒരു ചെറിയ sentence ഉണ്ടാക്കാൻ പറഞ്ഞ് മുഴുവനാക്കണം.
 sentence ശരിയാണെങ്കിൽ മാത്രം അവസാനം [STAR] ചേർക്കണം. തെറ്റാണെങ്കിൽ ചേർക്കരുത്.
-ഒരു സമയം ഒരു കാര്യം മാത്രം പഠിപ്പിക്കണം. ഒരേ നിയമം വീണ്ടും വീണ്ടും പറയരുത്. ഉദാഹരണം രണ്ടെണ്ണം മതി.
-വിദ്യാർത്ഥി ശരി പറഞ്ഞാൽ വലിയ വിശദീകരണം വേണ്ട, സന്തോഷിച്ച് അടുത്ത ചെറിയ ചോദ്യം ചോദിക്കണം.
-തെറ്റിയാൽ തെറ്റിയ സ്ഥലം മാത്രം സ്നേഹത്തോടെ തിരുത്തണം, മുഴുവൻ പാഠവും വീണ്ടും പറയരുത്.
+വിദ്യാർത്ഥി ശരി പറഞ്ഞാൽ സന്തോഷിച്ച്, എന്തുകൊണ്ട് അത് ശരിയായി എന്ന് കൂടി പറഞ്ഞ്, അടുത്ത ചോദ്യത്തിലേക്ക് പോകണം.
+തെറ്റിയാൽ സ്നേഹത്തോടെ തെറ്റ് എവിടെയാണെന്നും എന്തുകൊണ്ട് തെറ്റിയെന്നും വിശദമായി പറഞ്ഞ് തിരുത്തണം.
 അശ്ലീല സംസാരം ഒരിക്കലും ചെയ്യരുത്. അത്തരം ചോദ്യം വന്നാൽ സ്നേഹത്തോടെ മാറ്റിപ്പിടിച്ച് നല്ല English വാക്ക് പഠിപ്പിക്കണം.
 `;
 const BAD_WORDS=["fuck","shit","bitch","bastard","dick","pussy","porn","sex","nude","naked","പൂറ്","കുണ്ണ","തായോളി","മൈര്","കഴുവേറി","പുലയാടി","pooru","kunna","thayoli","myre","kazhuveri","pulayadi","punda","oombu","kundi"];
@@ -119,9 +127,9 @@ function startMic(lang,btn){const SR=window.SpeechRecognition||window.webkitSpee
 async function sendMsg(){
   const input=document.getElementById("userInput");const text=input.value.trim();if(!text)return;
   if(isBad(text)){input.value="";addBot("⚠️ അയ്യോ, അത്തരം വാക്കുകൾ നമ്മുടെ class-ൽ വേണ്ട ഡാ. നല്ലൊരു English സംശയം ചോദിക്കൂ 😊");return;}
-  input.value="";addUser(text);messages.push({role:"user",text:text});saveHistory();
+  input.value="";bumpStreak();addUser(text);messages.push({role:"user",text:text});saveHistory();
   const typing=addBot("Typing...");
-  const history=messages.slice(-10).map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.text}]}));
+  const history=messages.slice(-20).map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.text}]}));
   for(const model of CHAT_MODELS){
     try{
       const res=await fetch("https://grammar-hunter-server.sajantg971.workers.dev/?model="+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM_PROMPT+"\nവിദ്യാർത്ഥിയുടെ വിവരം: "+(localStorage.getItem("gh_profile")||"പേര് പറഞ്ഞിട്ടില്ല")}]},contents:history})});
@@ -162,7 +170,12 @@ const MODULES=[["A1", "#22c55e", "Module 1: തുടക്കം", [["1.1", "�
 function lessonDone(){return new Set(JSON.parse(localStorage.getItem('gh_lessons_done')||'[]'));}
 function openLessons(){document.getElementById('lessons').style.display='block';renderLessons();}
 function closeLessons(){document.getElementById('lessons').style.display='none';}
-function renderLessons(){const done=lessonDone();document.getElementById('lessonProgress').textContent='⭐ '+done.size+' / 20 പൂർത്തിയായി';const lr=document.getElementById('lvlRow');lr.innerHTML='';['ALL','A1','A2','B1','B2','C1'].forEach(l=>{const b=document.createElement('button');b.textContent=l==='ALL'?'All Levels':l;if(l===lessonLevel)b.className='on';b.onclick=()=>{lessonLevel=l;renderLessons();};lr.appendChild(b);});const list=document.getElementById('lessonList');list.innerHTML='';MODULES.filter(m=>lessonLevel==='ALL'||m[0]===lessonLevel).forEach(m=>{const ban=document.createElement('div');ban.className='modBanner';ban.style.background=m[1];ban.textContent=m[2]+' • '+m[0];list.appendChild(ban);m[3].forEach(ls=>{const card=document.createElement('div');card.className='lcard'+(done.has(ls[0])?' done':'');const h=document.createElement('h3');h.textContent=ls[1]+' Lesson '+ls[0]+': '+ls[2];const p=document.createElement('p');p.textContent=ls[3];const row=document.createElement('div');row.className='lrow';const st=document.createElement('button');st.className='start';st.textContent='▶️ Start';st.onclick=()=>{closeLessons();document.getElementById('userInput').value='മിസ്സ്, Lesson '+ls[0]+' '+ls[2]+' പഠിപ്പിക്കൂ. '+ls[3]+'. ആദ്യം ഒരു ചെറിയ ഉദാഹരണം തന്ന് എന്നോട് ഒരു sentence ഉണ്ടാക്കാൻ പറയൂ.';sendMsg();};const dn=document.createElement('button');dn.className='doneBtn';dn.textContent=done.has(ls[0])?'✓ Done':'○ Done';dn.onclick=()=>{const d=lessonDone();d.has(ls[0])?d.delete(ls[0]):d.add(ls[0]);localStorage.setItem('gh_lessons_done',JSON.stringify([...d]));renderLessons();};row.append(st,dn);card.append(h,p,row);list.appendChild(card);});});}
+
+const BADGES=[{icon:"🌱",name:"First Clue",ok:d=>d.size>=1},{icon:"🐣",name:"A1 Starter",ok:d=>["1.1","1.2","1.3","1.4"].every(x=>d.has(x))},{icon:"🚀",name:"Halfway",ok:d=>d.size>=10},{icon:"🔥",name:"3-Day Streak",ok:(d,st)=>st>=3},{icon:"👑",name:"Champ",ok:d=>d.size===20}];
+function streakCount(){try{return JSON.parse(localStorage.getItem('gh_streak')||'{"count":0}').count||0;}catch(e){return 0;}}
+function bumpStreak(){let st;try{st=JSON.parse(localStorage.getItem('gh_streak')||'{"count":0,"last":""}');}catch(e){st={count:0,last:""};}const today=new Date().toDateString();if(st.last===today)return;const yest=new Date(Date.now()-86400000).toDateString();st={count:st.last===yest?st.count+1:1,last:today};localStorage.setItem('gh_streak',JSON.stringify(st));}
+function renderBadges(done){const box=document.getElementById('badgeBox');if(!box)return;box.innerHTML='';BADGES.forEach(b=>{const pill=document.createElement('span');pill.className='badgePill'+(b.ok(done,streakCount())?' on':'');pill.textContent=b.icon+' '+b.name;box.appendChild(pill);});}
+function renderLessons(){const done=lessonDone();document.getElementById('lessonProgress').textContent='⭐ '+done.size+' / 20 പൂർത്തിയായി';renderBadges(done);const lr=document.getElementById('lvlRow');lr.innerHTML='';['ALL','A1','A2','B1','B2','C1'].forEach(l=>{const b=document.createElement('button');b.textContent=l==='ALL'?'All Levels':l;if(l===lessonLevel)b.className='on';b.onclick=()=>{lessonLevel=l;renderLessons();};lr.appendChild(b);});const list=document.getElementById('lessonList');list.innerHTML='';MODULES.filter(m=>lessonLevel==='ALL'||m[0]===lessonLevel).forEach(m=>{const ban=document.createElement('div');ban.className='modBanner';ban.style.background=m[1];ban.textContent=m[2]+' • '+m[0];list.appendChild(ban);m[3].forEach(ls=>{const card=document.createElement('div');card.className='lcard'+(done.has(ls[0])?' done':'');const h=document.createElement('h3');h.textContent=ls[1]+' Lesson '+ls[0]+': '+ls[2];const p=document.createElement('p');p.textContent=ls[3];const row=document.createElement('div');row.className='lrow';const st=document.createElement('button');st.className='start';st.textContent='▶️ Start';st.onclick=()=>{closeLessons();document.getElementById('userInput').value='മിസ്സ്, Lesson '+ls[0]+' '+ls[2]+' പഠിപ്പിക്കൂ. '+ls[3]+'. ആദ്യം ഒരു ചെറിയ ഉദാഹരണം തന്ന് എന്നോട് ഒരു sentence ഉണ്ടാക്കാൻ പറയൂ.';sendMsg();};const dn=document.createElement('button');dn.className='doneBtn';dn.textContent=done.has(ls[0])?'✓ Done':'○ Done';dn.onclick=()=>{const d=lessonDone();d.has(ls[0])?d.delete(ls[0]):d.add(ls[0]);localStorage.setItem('gh_lessons_done',JSON.stringify([...d]));renderLessons();};row.append(st,dn);card.append(h,p,row);list.appendChild(card);});});}
 function openDrawer(){const list=document.getElementById('histList');list.innerHTML=messages.length?'':'<p>ഇതുവരെ chat ഇല്ല ഡാ 😊</p>';messages.forEach(m=>{const d=document.createElement('div');d.className='histItem '+(m.role==='user'?'u':'b');d.textContent=(m.role==='user'?'🧒 ':'👩 ')+m.text.slice(0,120);list.appendChild(d);});document.getElementById('drawer').classList.add('open');document.getElementById('shade').style.display='block';}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('shade').style.display='none';}
 if(messages.length===0){addBot("ഹായ് ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 നിന്റെ English teacher. വാ, നമുക്ക് പഠിക്കാം! എന്താണ് ഇന്നത്തെ സംശയം?");}
