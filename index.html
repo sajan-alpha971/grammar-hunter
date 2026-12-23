@@ -18,7 +18,7 @@
   .bot{background:#334155;align-self:flex-start}
   .voiceBtn{display:block;margin-top:10px;background:#475569;font-size:14px;padding:8px 14px}
   #inputBox{display:flex;gap:8px;padding:12px;background:#1e293b}
-  #inputBox textarea{flex:1;padding:16px;border-radius:16px;border:none;font-size:17px;min-height:58px;max-height:120px;resize:none;font-family:inherit;line-height:1.4}
+  #inputBox input{flex:1;padding:14px;border-radius:12px;border:none;font-size:16px}
   button{background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:16px;font-weight:bold}
 #stars{text-align:center;font-size:24px;padding:6px;background:#1e293b;letter-spacing:4px}
 .confetti{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
@@ -30,23 +30,30 @@
 #welcome input{width:90%;padding:13px;border-radius:12px;border:none;font-size:16px;margin:12px 0}
 #welcome button{margin:5px}
 .guide{font-size:14px;line-height:1.7;background:#0f172a;padding:12px;border-radius:12px;margin-top:10px}
+
+#menuBtn{position:absolute;left:12px;top:14px;background:#334155;padding:8px 12px;font-size:18px}
+header{position:relative}
+#drawer{position:fixed;left:-280px;top:0;width:260px;height:100%;background:#1e293b;z-index:102;transition:left .25s;padding:16px;box-sizing:border-box;overflow-y:auto}
+#drawer.open{left:0}
+#drawer h3{margin:4px 0 12px}
+.session{display:flex;gap:6px;margin-bottom:8px}
+.session button:first-child{flex:1;background:#334155;font-size:14px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session .del{background:#7f1d1d;padding:10px 12px}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:101;display:none}
 </style>
 </head>
 <body>
-<header>🎯 Grammar Hunter
+<header><button id="menuBtn" onclick="toggleDrawer()">☰</button>🎯 Grammar Hunter
 <small>ഹന്ന മിസ്സ് 👩 | Built by Sajan TG, Kannur</small>
 </header>
+<div id="shade" onclick="toggleDrawer()"></div>
+<div id="drawer"><h3>📚 എന്റെ Classes</h3><button style="width:100%;margin-bottom:14px" onclick="newClass();toggleDrawer()">➕ പുതിയ Class</button><div id="sessionList"></div></div>
 <div id="stars">☆☆☆☆☆</div><div id="clap">👏</div>
 <div id="welcome"><div class="card"><h2>ഹായ്! ഞാൻ ഹന്ന മിസ്സ് 👩</h2><p>നിന്റെ English teacher.<br>നിന്റെ പേര് എന്താണ്? ♥️</p><input id="nameInput" placeholder="പേര് എഴുതൂ"><div><button onclick="saveProfile('ആൺകുട്ടി')">👦 ആൺകുട്ടി</button><button onclick="saveProfile('പെൺകുട്ടി')">👧 പെൺകുട്ടി</button></div><button style="background:#475569;margin-top:10px" onclick="saveProfile('')">Skip</button></div></div>
 <div id="topBar"><button onclick="newClass()">🗑️ പുതിയ Class</button></div>
-<div id="keyBox">
-  <input id="keyInput" placeholder="നിന്റെ Gemini API Key ഇവിടെ paste ചെയ്യൂ">
-  <button onclick="saveKey()">Save</button></div>
-<div id="keyGuide" class="guide" style="display:none;margin:0 12px">🔑 <b>Key എങ്ങനെ കിട്ടും?</b><br>1. Google-ൽ <b>AI Studio API Key</b> തിരയൂ<br>2. <b>Create API Key</b> തൊടൂ<br>3. key copy ചെയ്ത് ഇവിടെ paste ചെയ്യൂ<br>Key നിന്റെ ഫോണിൽ മാത്രം save ആകും ♥️</div>
 <div id="chat"></div>
 <div id="inputBox">
-  <textarea id="userInput" rows="2" placeholder="ഹന്ന മിസ്സിനോട് English സംശയം ചോദിക്കൂ..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
-  <button id="micBtn" onclick="startMic()" title="പറയൂ">🎤</button>
+  <input id="userInput" placeholder="ഹന്ന മിസ്സിനോട് English സംശയം ചോദിക്കൂ..." onkeydown="if(event.key==='Enter')sendMsg()">
   <button onclick="sendMsg()">Send</button>
 </div>
 <script>
@@ -100,46 +107,28 @@ function addStar(){if(starCount<5)starCount++;localStorage.setItem("gh_stars",st
 function saveProfile(g){const n=document.getElementById("nameInput").value.trim();localStorage.setItem("gh_profile",JSON.stringify({name:n,gender:g}));document.getElementById("welcome").style.display="none";if(n)addBot("ഹായ് "+n+" ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 വാ, നമുക്ക് പഠിക്കാം! ഇന്ന് എന്താണ് സംശയം?");}
 drawStars();rain(["🌸","🌼","🌺","💐"],45);
 if(!localStorage.getItem("gh_profile"))document.getElementById("welcome").style.display="flex";
-function getKey(){return localStorage.getItem("gemini_key")||localStorage.getItem("geminiKey");}
-function saveKey(){const k=document.getElementById("keyInput").value.trim();if(k){localStorage.setItem("gemini_key",k);document.getElementById("keyBox").style.display="none";document.getElementById("keyGuide").style.display="none";addBot("Key save ആയി ഡാ! ✅ ഇനി ചോദിക്കൂ, ഞാൻ ഹന്ന മിസ്സ് 👩");}}
-if(!getKey()){document.getElementById("keyBox").style.display="flex";document.getElementById("keyGuide").style.display="block";}
-function saveHistory(){messages=messages.slice(-30);localStorage.setItem("gh_history",JSON.stringify(messages));}
-function newClass(){messages=[];localStorage.removeItem("gh_history");document.getElementById("chat").innerHTML="";addBot("പുതിയ Class തുടങ്ങി ഡാ! ✨ ഞാൻ ഹന്ന മിസ്സ് 👩 ഇന്ന് എന്ത് പഠിക്കാം?");}
+function saveHistory(){messages=messages.slice(-30);localStorage.setItem("gh_history",JSON.stringify(messages));if(messages.length){if(!currentId)currentId=Date.now()+"";const title=(messages.find(m=>m.role==="user")||{}).text||"Class";const i=sessions.findIndex(x=>x.id===currentId);const sess={id:currentId,title:title.slice(0,40),messages:messages};if(i>=0)sessions[i]=sess;else sessions.unshift(sess);persistSessions();}}
+function newClass(){currentId="";messages=[];localStorage.removeItem("gh_history");document.getElementById("chat").innerHTML="";addBot("പുതിയ Class തുടങ്ങി ഡാ! ✨ ഞാൻ ഹന്ന മിസ്സ് 👩 ഇന്ന് എന്ത് പഠിക്കാം?");}
 function cleanFormat(t){return t.replace(/\*\*\*(.+?)\*\*\*/g,"<b>$1</b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#{1,6}\s*/gm,"").replace(/^\*\s+/gm,"• ").replace(/\*/g,"");}
 function escapeHtml(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function scrollDown(){const c=document.getElementById("chat");c.scrollTop=c.scrollHeight;}
 function addUser(text){const d=document.createElement("div");d.className="msg user";d.textContent=text;document.getElementById("chat").appendChild(d);scrollDown();}
 function addBot(text){const d=document.createElement("div");d.className="msg bot";d.innerHTML=cleanFormat(escapeHtml(text));const b=document.createElement("button");b.className="voiceBtn";b.textContent="🔊 കേൾക്കൂ";b.onclick=()=>speak(text,b);d.appendChild(b);document.getElementById("chat").appendChild(d);scrollDown();return d;}
 function isBad(text){const flat=text.toLowerCase().replace(/[\s\.\-\_\*]/g,"");return BAD_WORDS.some(w=>flat.includes(w));}
-
-let recognition=null;
-function startMic(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const btn=document.getElementById("micBtn");
-  if(!SR){btn.textContent="😢";setTimeout(()=>btn.textContent="🎤",2000);return;}
-  if(recognition){recognition.stop();return;}
-  recognition=new SR();recognition.lang="en-IN";recognition.interimResults=true;
-  btn.textContent="🔴";
-  recognition.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;document.getElementById("userInput").value=t;};
-  recognition.onend=()=>{btn.textContent="🎤";recognition=null;document.getElementById("userInput").focus();};
-  recognition.onerror=()=>{btn.textContent="🎤";recognition=null;};
-  recognition.start();
-}
 async function sendMsg(){
   const input=document.getElementById("userInput");const text=input.value.trim();if(!text)return;
   if(isBad(text)){input.value="";addBot("⚠️ അയ്യോ, അത്തരം വാക്കുകൾ നമ്മുടെ class-ൽ വേണ്ട ഡാ. നല്ലൊരു English സംശയം ചോദിക്കൂ 😊");return;}
-  if(!getKey()){document.getElementById("keyBox").style.display="flex";addBot("ആദ്യം മുകളിൽ API Key paste ചെയ്ത് Save ചെയ്യൂ ഡാ 🔑");return;}
   input.value="";addUser(text);messages.push({role:"user",text:text});saveHistory();
   const typing=addBot("Typing...");
   const history=messages.slice(-30).map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.text}]}));
   for(const model of CHAT_MODELS){
     try{
-      const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+getKey(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM_PROMPT+"\nവിദ്യാർത്ഥിയുടെ വിവരം: "+(localStorage.getItem("gh_profile")||"പേര് പറഞ്ഞിട്ടില്ല")}]},contents:history})});
+      const res=await fetch("https://grammar-hunter-server.sajantg971.workers.dev/?model="+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM_PROMPT+"\nവിദ്യാർത്ഥിയുടെ വിവരം: "+(localStorage.getItem("gh_profile")||"പേര് പറഞ്ഞിട്ടില്ല")}]},contents:history})});
       const data=await res.json();const reply=data.candidates?.[0]?.content?.parts?.[0]?.text;
       if(reply){const gotStar=reply.includes("[STAR]");const cleanReply=reply.replace(/\[STAR\]/g,"").trim();typing.remove();const botDiv=addBot(cleanReply);if(gotStar)addStar();setTimeout(()=>speak(cleanReply,botDiv.querySelector(".voiceBtn")),gotStar?2000:0);messages.push({role:"model",text:cleanReply});saveHistory();return;}
     }catch(e){}
   }
-  typing.remove();addBot("അയ്യോ, ഇപ്പോൾ മറുപടി കിട്ടുന്നില്ല ഡാ 😢 Key ശരിയാണോ എന്ന് നോക്കി വീണ്ടും ചോദിക്കൂ.");
+  typing.remove();addBot("അയ്യോ, ഇപ്പോൾ മറുപടി കിട്ടുന്നില്ല ഡാ 😢 കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ചോദിക്കൂ.");
 }
 function cleanForVoice(t){return t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2764}]/gu,"").replace(/[*#_>`~]/g,"").replace(/\s+/g," ").trim();}
 function pcmToWav(base64){
@@ -156,17 +145,26 @@ function pcmToWav(base64){
 }
 async function speak(text,btn){
   if(currentAudio){currentAudio.pause();currentAudio=null;btn.textContent="🔊 കേൾക്കൂ";return;}
-  if(!getKey()){btn.textContent="🔑 ആദ്യം Key ഇടൂ";return;}
   btn.textContent="⏳ Voice ഉണ്ടാക്കുന്നു...";
   for(const model of TTS_MODELS){
     try{
-      const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+getKey(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Say in a young, energetic, friendly female teacher voice, in Malayalam and English as written: "+cleanForVoice(text)}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE_NAME}}}}})});
+      const res=await fetch("https://grammar-hunter-server.sajantg971.workers.dev/?model="+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Say in a young, energetic, friendly female teacher voice, in Malayalam and English as written: "+cleanForVoice(text)}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE_NAME}}}}})});
       const data=await res.json();const audio=data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
       if(audio){currentAudio=new Audio(URL.createObjectURL(pcmToWav(audio)));btn.textContent="⏹️ നിർത്തൂ";currentAudio.onended=()=>{currentAudio=null;btn.textContent="🔊 കേൾക്കൂ";};currentAudio.play();return;}
     }catch(e){}
   }
   btn.textContent="😢 Voice കിട്ടിയില്ല, വീണ്ടും തൊടൂ";
 }
+
+let sessions=JSON.parse(localStorage.getItem("gh_sessions")||"[]");
+let currentId=localStorage.getItem("gh_current")||"";
+if(!sessions.length&&messages.length){const id=Date.now()+"";sessions=[{id:id,title:(messages.find(m=>m.role==="user")||{}).text||"പഴയ Class",messages:messages}];currentId=id;}
+if(!currentId&&sessions.length)currentId=sessions[0].id;
+function toggleDrawer(){const d=document.getElementById("drawer"),sh=document.getElementById("shade");const open=d.classList.toggle("open");sh.style.display=open?"block":"none";if(open)drawSessions();}
+function persistSessions(){localStorage.setItem("gh_sessions",JSON.stringify(sessions.slice(0,30)));localStorage.setItem("gh_current",currentId);}
+function drawSessions(){const box=document.getElementById("sessionList");box.innerHTML="";if(!sessions.length){box.innerHTML="<p style='color:#94a3b8'>ഇതുവരെ class ഇല്ല ഡാ</p>";return;}sessions.forEach(sess=>{const row=document.createElement("div");row.className="session";const b=document.createElement("button");b.textContent=(sess.id===currentId?"🟢 ":"💬 ")+(sess.title||"Class");b.onclick=()=>openSession(sess.id);const del=document.createElement("button");del.className="del";del.textContent="🗑️";del.onclick=()=>deleteSession(sess.id);row.appendChild(b);row.appendChild(del);box.appendChild(row);});}
+function openSession(id){const sess=sessions.find(x=>x.id===id);if(!sess)return;currentId=id;messages=sess.messages||[];saveHistory();persistSessions();document.getElementById("chat").innerHTML="";messages.forEach(m=>{m.role==="user"?addUser(m.text):addBot(m.text);});toggleDrawer();}
+function deleteSession(id){sessions=sessions.filter(x=>x.id!==id);if(currentId===id){currentId=sessions.length?sessions[0].id:"";messages=currentId?(sessions[0].messages||[]):[];saveHistory();document.getElementById("chat").innerHTML="";messages.forEach(m=>{m.role==="user"?addUser(m.text):addBot(m.text);});}persistSessions();drawSessions();}
 if(messages.length===0){addBot("ഹായ് ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 നിന്റെ English teacher. വാ, നമുക്ക് പഠിക്കാം! എന്താണ് ഇന്നത്തെ സംശയം?");}
 else{messages.forEach(m=>{m.role==="user"?addUser(m.text):addBot(m.text);});}
 </script>
