@@ -20,6 +20,7 @@
   #inputBox{display:flex;gap:6px;padding:10px;background:#1e293b}
   #inputBox input{flex:1;min-width:0;padding:14px;border-radius:12px;border:none;font-size:16px}
   button{background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:16px;font-weight:bold}
+#voiceBar{display:flex;gap:6px;padding:6px 12px;background:#1e293b;overflow-x:auto}#voiceBar button{flex:1;background:#334155;font-size:13px;padding:8px 6px;white-space:nowrap}#voiceBar button.on{background:#22c55e}
 #stars{text-align:center;font-size:24px;padding:6px;background:#1e293b;letter-spacing:4px}
 .confetti{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -49,7 +50,7 @@
 <div id="stars">☆☆☆☆☆</div><div id="clap">👏</div>
 <div id="welcome"><div class="card"><h2>ഹായ്! ഞാൻ ഹന്ന മിസ്സ് 👩</h2><p>നിന്റെ English teacher.<br>നിന്റെ പേര് എന്താണ്? ♥️</p><input id="nameInput" placeholder="പേര് എഴുതൂ"><div><button onclick="saveProfile('ആൺകുട്ടി')">👦 ആൺകുട്ടി</button><button onclick="saveProfile('പെൺകുട്ടി')">👧 പെൺകുട്ടി</button></div><button style="background:#475569;margin-top:10px" onclick="saveProfile('')">Skip</button></div></div>
 <div id="shade" onclick="closeDrawer()"></div><div id="drawer"><button style="background:#475569" onclick="closeDrawer()">✖️</button><h3>💬 Chat History</h3><div id="histList"></div></div><div id="topBar"><button style="flex:0 0 56px" onclick="openDrawer()">☰</button><button onclick="openLessons()">📚 Lessons</button><button onclick="newClass()">🗑️ പുതിയ Class</button></div>
-<div id="lessons"><button style="background:#1e293b" onclick="closeLessons()">⬅️ തിരികെ</button><h2>🦉 ഹന്ന മിസ്സ് Lessons</h2><p>കളിച്ചും സംസാരിച്ചും English പഠിക്കാം!</p><p id="lessonProgress" style="font-weight:bold;margin-top:8px"></p><div class="badgeBox" id="badgeBox"></div><div class="lvlRow" id="lvlRow"></div><div id="lessonList"></div></div><div id="chat"></div>
+<div id="voiceBar"></div><div id="lessons"><button style="background:#1e293b" onclick="closeLessons()">⬅️ തിരികെ</button><h2>🦉 ഹന്ന മിസ്സ് Lessons</h2><p>കളിച്ചും സംസാരിച്ചും English പഠിക്കാം!</p><p id="lessonProgress" style="font-weight:bold;margin-top:8px"></p><div class="badgeBox" id="badgeBox"></div><div class="lvlRow" id="lvlRow"></div><div id="lessonList"></div></div><div id="chat"></div>
 <div id="inputBox">
   <input id="userInput" placeholder="ഹന്ന മിസ്സിനോട് English സംശയം ചോദിക്കൂ..." onkeydown="if(event.key==='Enter')sendMsg()">
   <button style="background:#475569;padding:12px 16px;flex:0 0 auto" onclick="startMic('ml-IN',this)">🎤</button><button onclick="sendMsg()">Send</button>
@@ -57,7 +58,7 @@
 <script>
 const CHAT_MODELS=["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"];
 const TTS_MODELS=["gemini-3.8-flash-tts","gemini-3.8-flash-lite-tts"];
-const VOICE_NAME="Sulafat";
+let VOICE_NAME=localStorage.getItem("hannaVoice")||"Sulafat";
 const SYSTEM_PROMPT=`
 നീ ഹന്ന മിസ്സ് ആണ്. Grammar Hunter എന്ന app-ലെ English teacher.
 നീ young, energetic, friendly ആയ ഒരു female teacher ആണ്. ഒരു ചേച്ചിയെ പോലെ ഉത്സാഹത്തോടെ, ചിരിച്ചുകൊണ്ട് പഠിപ്പിക്കണം.
@@ -208,6 +209,12 @@ function openDrawer(){const list=document.getElementById('histList');list.innerH
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('shade').style.display='none';}
 if(messages.length===0){addBot("ഹായ് ഡാ! 👋 ഞാൻ ഹന്ന മിസ്സ് 👩 നിന്റെ English teacher. വാ, നമുക്ക് പഠിക്കാം! എന്താണ് ഇന്നത്തെ സംശയം?");}
 else{messages.forEach(m=>{m.role==="user"?addUser(m.text):addBot(m.text);});}
+</script>
+<script>
+const VOICES=["Sulafat","Zephyr","Aoede","Sadachbia","Autonoe","Fola"];
+function drawVoices(){document.getElementById("voiceBar").innerHTML=VOICES.map(v=>'<button class="'+(v===VOICE_NAME?"on":"")+'" onclick="setVoice(\''+v+'\')">🎤 '+v+'</button>').join("");}
+function setVoice(v){VOICE_NAME=v;localStorage.setItem("hannaVoice",v);drawVoices();}
+drawVoices();
 </script>
 </body>
 </html>
