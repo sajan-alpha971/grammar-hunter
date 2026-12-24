@@ -57,7 +57,7 @@
 <script>
 const CHAT_MODELS=["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"];
 const TTS_MODELS=["gemini-3.8-flash-tts","gemini-3.8-flash-lite-tts"];
-const VOICE_NAME="Fola";
+const VOICE_NAME="Sulafat";
 const SYSTEM_PROMPT=`
 നീ ഹന്ന മിസ്സ് ആണ്. Grammar Hunter എന്ന app-ലെ English teacher.
 നീ young, energetic, friendly ആയ ഒരു female teacher ആണ്. ഒരു ചേച്ചിയെ പോലെ ഉത്സാഹത്തോടെ, ചിരിച്ചുകൊണ്ട് പഠിപ്പിക്കണം.
@@ -166,7 +166,7 @@ async function speak(text,btn){
     let audio=null;
     for(const model of TTS_MODELS){
       try{
-        const res=await fetch("https://grammar-hunter-server.sajantg971.workers.dev/?model="+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Say this in a friendly voice with medium pitch, like a cheerful young woman teacher, warm and expressive, smiling while speaking, never robotic, in Malayalam and English as written: "+chunk}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE_NAME}}}}})});
+        const res=await fetch("https://grammar-hunter-server.sajantg971.workers.dev/?model="+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Speak in a warm, clear, friendly, medium-pitch female teacher voice teaching English to a Malayalam-speaking child, loving and expressive, never robotic, in Malayalam and English as written: "+chunk}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE_NAME}}}}})});
         const data=await res.json();
         audio=data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
         if(audio)break;
